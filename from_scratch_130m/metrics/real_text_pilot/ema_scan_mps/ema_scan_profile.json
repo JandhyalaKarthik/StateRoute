@@ -1,0 +1,45 @@
+{
+  "purpose": "Validate and profile the PyTorch affine-prefix EMA scan before sparse 4K adaptation.",
+  "implementation": "FP32 Hillis-Steele affine prefix scan for multi-token sequences; direct one-token decode recurrence.",
+  "recurrence": {
+    "mean": "mu[t] = beta * mu[t-1] + (1-beta) * m[t]",
+    "variance": "v[t] = beta * v[t-1] + (1-beta) * (m[t]-mu[t-1]) * (m[t]-mu[t])",
+    "predictive_score": "abs((m[t]-mu[t-1]) / max(sqrt(v[t-1]+eps), 0.10*abs(mu[t-1])+1e-4))"
+  },
+  "differential_reference": "Original serial token-by-token FP32 recurrence, including the implemented pre/post-mean variance product.",
+  "parity": {
+    "cpu_worst_forward_max_abs_observed": 0.00000286102294921875,
+    "mps_worst_forward_max_abs_observed": 0.0000032186508178710938,
+    "gradient_max_abs_observed_in_direct_4k_mps_profile": 0.00000008930510375748737,
+    "gradient_acceptance_bound": 0.000001,
+    "note": "Associative reassociation changes a few FP32 rounding bits; output parity does not meet a strict 1e-6 maximum absolute error in every score, although mean/variance state differences are smaller and gradient differences pass 1e-6."
+  },
+  "mps_normalizer_profile_4096": {
+    "torch_version": "2.15.0",
+    "scan_forward_backward_median_seconds": 0.0022878749296069145,
+    "serial_forward_backward_median_seconds": 0.7828370409552008,
+    "speedup": 342.1677604945398,
+    "representative_router_mask_queries": [256, 512, 1024, 2048, 4095],
+    "router_mask_differences_at_those_queries": [0, 0, 0, 0, 0],
+    "active_slots_at_those_queries": [257, 437, 516, 516, 516]
+  },
+  "sparse_training_smoke": {
+    "artifact": "throughput_4k_k256_n256_rho0.1.json",
+    "model_parameters": 39039896,
+    "steps": 20,
+    "warmup_steps": 5,
+    "context_length": 4096,
+    "w_sink": 4,
+    "w_nursery": 256,
+    "k_max": 256,
+    "target_density": 0.1,
+    "median_step_seconds": 1.38135391601827,
+    "input_tokens_per_second": 2904.432563178472,
+    "train_loss_first_to_last": [10.929481506347656, 9.728479385375977]
+  },
+  "tests": {
+    "cpu_and_mps_stationarity_and_spec_suite": "22 passed",
+    "mlx_model_parity_suite": "27 passed"
+  },
+  "scope_limit": "The sparse smoke runs language-model cross-entropy and router loss with Zone 3 enabled; it does not include a dense-teacher Soft-KL pass and does not establish retrieval quality or convergence."
+}
