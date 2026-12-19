@@ -1,0 +1,45 @@
+{
+  "arm": "ssm_innovation",
+  "router_score_source": "linear_hidden",
+  "seed": 42,
+  "teacher_checkpoint": "from_scratch_130m/metrics/zoology_mqar_dtcap5_seed42_full_2026-12-07/toporoute_dense_rope_v2048_l1024_p16_power1_lr0.002_wd0_model42_data42_untied_clip1_cosine_gatem1_ssm1_gatemodeidentity_postscanrmsnorm_initplain_dtcap5.safetensors",
+  "student_checkpoint": "from_scratch_130m/metrics/stage4_seed42_linear_hidden_softkl_4k_2026-12-09/stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.safetensors",
+  "dt_cap": 5.0,
+  "checkpoint_pretraining_dt_cap": 5.0,
+  "student_adaptation_dt_cap": 5.0,
+  "teacher_dt_cap": null,
+  "step0_dense_parity_max_abs_diff": 0.0,
+  "step0_intervention_max_abs_logit_diff_vs_checkpoint_cap": 0.0,
+  "b_proj_weight_norms_start": {
+    "layers.0.ssm.b_proj.weight": 10.08338451385498,
+    "layers.1.ssm.b_proj.weight": 6.468682289123535
+  },
+  "b_proj_weight_norms_end": {
+    "layers.0.ssm.b_proj.weight": 10.089195251464844,
+    "layers.1.ssm.b_proj.weight": 6.551342487335205
+  },
+  "random_span1_mask_calibration_reference": {
+    "l1_value": 21.385496609913126,
+    "l0_pair": 14.638862035630439,
+    "l1_pair": 14.56718027633647
+  },
+  "steps": 4000,
+  "batch_size": 64,
+  "learning_rate": 0.0002,
+  "warmup_steps": 200,
+  "mask_ramp_steps": 1000,
+  "router_loss_weight": 0.1,
+  "teacher_temperature": 0.05,
+  "seq_len": 1024,
+  "vocab_size": 2048,
+  "num_kv_pairs": 16,
+  "power_a": 1.0,
+  "w_sink": 0,
+  "final_w_nursery": 64,
+  "final_k_max": 64,
+  "span": 1,
+  "predictive_router_scores": true,
+  "csv": "from_scratch_130m/metrics/stage4_seed42_linear_hidden_softkl_4k_2026-12-09/stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.csv",
+  "checkpoint": "from_scratch_130m/metrics/stage4_seed42_linear_hidden_softkl_4k_2026-12-09/stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.safetensors",
+  "elapsed_seconds": 8318.712467000005
+}

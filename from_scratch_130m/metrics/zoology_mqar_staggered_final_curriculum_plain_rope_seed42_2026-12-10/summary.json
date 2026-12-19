@@ -1,0 +1,595 @@
+{
+  "benchmark": "Zoology MQAR controlled KV-position curriculum",
+  "architecture": "2-layer Plain RoPE Transformer",
+  "sequence_length": 64,
+  "kv_pairs_and_queries": 4,
+  "model_config": {
+    "vocab_size": 2048,
+    "d_model": 128,
+    "heads": 4,
+    "intermediate_size": 512,
+    "parameters": 918144,
+    "tied_embeddings": false
+  },
+  "optimizer": {
+    "name": "MLX AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.002,
+    "warmup_steps": 300,
+    "schedule": "linear warmup then cosine over full uninterrupted horizon",
+    "optimizer_state_resets": 0
+  },
+  "training": {
+    "steps": 10000,
+    "batch_size": 64,
+    "fresh_batch_each_step": true,
+    "model_seed": 42,
+    "data_seed": 42,
+    "holdout_seed": 700042,
+    "holdout_examples_per_distribution": 10000,
+    "stage_boundaries": [
+      2500,
+      5000,
+      8000,
+      10000
+    ],
+    "stages": [
+      {
+        "name": "fixed_0_7",
+        "steps": [
+          1,
+          2500
+        ],
+        "positions": "paired keys/values at fixed positions 0-7"
+      },
+      {
+        "name": "randomized_0_15",
+        "steps": [
+          2501,
+          5000
+        ],
+        "positions": "random non-overlapping KV pairs in prefix 0-15"
+      },
+      {
+        "name": "randomized_0_31",
+        "steps": [
+          5001,
+          8000
+        ],
+        "positions": "random non-overlapping KV pairs in prefix 0-31"
+      },
+      {
+        "name": "staggered_variable",
+        "steps": [
+          8001,
+          10000
+        ],
+        "positions": "each KV pair is written before its own query; later pairs may follow earlier queries"
+      }
+    ]
+  },
+  "initialization": {
+    "sha256": "6dc5f95c4f25857b19479622b9db00fb664967432bce3d720d91c90dfc1f555f",
+    "tensor_sha256": {
+      "embed_tokens.weight": "0214180b2c66edc479b32b9937af99bcda549b7cb137560ad13880e6a6ad0757",
+      "final_norm.weight": "52c3b8736009cd955ba25977f7db608e5eab8178e91933dd9f9a3f4f9ebaf0f5",
+      "lm_head.weight": "b3731361c2e839193cdfffc86279c774aab50b00f21d302e767d948801fd974d",
+      "layers.0.norm.weight": "be879d8201ed5e693091cd6ea47ff98dc8a87fd794e1fe780efa12f2561a8fba",
+      "layers.0.q_proj.weight": "5bc3c38d658bede0779420f16ffb3a485bc55ecb18b86aca716c283074a5e836",
+      "layers.0.k_proj.weight": "70dda9f2ddc60d8e53f2340d80547272669f3ada0fc3b7a3f38124df8809a1a8",
+      "layers.0.v_proj.weight": "8b4d9bcc55ae836c6f68b7b8aadea9c184ff79625958610b553f4919424f3f67",
+      "layers.0.out_proj.weight": "8f46e483f5d78eab59767c6aa1d6aa1133ec4552b8f043d00c0237d2d1b43394",
+      "layers.0.ffn_norm.weight": "f2b40cc135a9dc699dee8b24122e962a15ee1371020182186f5429d3d5a76049",
+      "layers.0.ffn_up.weight": "c6e384990363e8986b2d47d5b4309a03d65c95ff28493ab2d4bdc7e4c876a985",
+      "layers.0.ffn_down.weight": "8a70c69fc2326145e70d21836cd28aad1fd91bede9ca5263ce6b8984c554dd12",
+      "layers.1.norm.weight": "b1b9776de1d3d4fee7b91aa510426e71acb71eb308ad31349ca39750277cbf39",
+      "layers.1.q_proj.weight": "0a173ab50e2bb5b3a4fd92c14ba3424e5b1ce014d9ffb6aea9667608b15c303b",
+      "layers.1.k_proj.weight": "340230e3e3cad62af8b717c227185a3d97718b0ca5620cd3258bae254331b3f4",
+      "layers.1.v_proj.weight": "c0f7ddf87d0398f6833012428b8572ddbe216352a3da58d740e45863f7cab2ec",
+      "layers.1.out_proj.weight": "1c549fdc2bc4c0c3f363c235ba9821ce07f19699e80a645e2c68b9c96c85d1c4",
+      "layers.1.ffn_norm.weight": "38f03c80740e3eef1f7849bcc95b586f90416c104b2fbed2ac35e67427817a1a",
+      "layers.1.ffn_up.weight": "31a8ba7016c30a9c9ebce73fa853b4ea26696fb041b390635655cc0994554ff7",
+      "layers.1.ffn_down.weight": "b972043e769ea01e4342af60248a903f460865b4f0d21d0f84739298b54eaae6"
+    },
+    "tensor_count": 19
+  },
+  "artifacts": {
+    "training_csv": "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/training.csv",
+    "stage_evaluations_json": "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/stage_evaluations.json",
+    "checkpoints": [
+      "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step2500.safetensors",
+      "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step5000.safetensors",
+      "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step8000.safetensors",
+      "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step10000.safetensors"
+    ]
+  },
+  "elapsed_seconds": 361.11788320797496,
+  "stage_results": [
+    {
+      "step": 2500,
+      "active_stage": "fixed_0_7",
+      "checkpoint": "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step2500.safetensors",
+      "evaluations": [
+        {
+          "placement_mode": "fixed_kv_late_queries",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 55.155,
+          "candidate_ce": 1.5325124052524566,
+          "full_vocab_ce": 2.0151043726086617,
+          "query0_accuracy_pct": 70.64,
+          "query0_candidate_ce": 1.098684454894066,
+          "sequence_exact_match_pct": 5.4,
+          "l0_value_to_paired_key_attention_mean": 0.012997636890031573,
+          "l1_query_to_paired_value_attention_mean": 0.34315457481059713,
+          "distribution": "fixed_0_7"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 16,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 26.04,
+          "candidate_ce": 6.027072973116487,
+          "full_vocab_ce": 8.301112443387508,
+          "query0_accuracy_pct": 26.69,
+          "query0_candidate_ce": 6.41906879068315,
+          "sequence_exact_match_pct": 0.0,
+          "l0_value_to_paired_key_attention_mean": 0.008542398981125007,
+          "l1_query_to_paired_value_attention_mean": 0.11942065704754214,
+          "distribution": "randomized_0_15"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 32,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 25.54,
+          "candidate_ce": 5.288078082024865,
+          "full_vocab_ce": 10.068836463665962,
+          "query0_accuracy_pct": 25.23,
+          "query0_candidate_ce": 5.358068927423656,
+          "sequence_exact_match_pct": 0.0,
+          "l0_value_to_paired_key_attention_mean": 0.005438461084660957,
+          "l1_query_to_paired_value_attention_mean": 0.061366587063400035,
+          "distribution": "randomized_0_31"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 25.485,
+          "candidate_ce": 5.076588428065646,
+          "full_vocab_ce": 10.334307429337501,
+          "query0_accuracy_pct": 25.48,
+          "query0_candidate_ce": 5.112608459525928,
+          "sequence_exact_match_pct": 0.0,
+          "l0_value_to_paired_key_attention_mean": 0.004903380603870392,
+          "l1_query_to_paired_value_attention_mean": 0.05270730499690881,
+          "distribution": "randomized_before_first_query"
+        },
+        {
+          "placement_mode": "variable",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 25.0075,
+          "candidate_ce": 4.923301949334331,
+          "full_vocab_ce": 10.63975156673193,
+          "query0_accuracy_pct": 26.9,
+          "query0_candidate_ce": 4.7392457435846325,
+          "sequence_exact_match_pct": 0.0,
+          "l0_value_to_paired_key_attention_mean": 0.004363364776168418,
+          "l1_query_to_paired_value_attention_mean": 0.04392150746743828,
+          "distribution": "staggered_variable"
+        }
+      ],
+      "paired_vs_fixed": {
+        "randomized_0_15": {
+          "accuracy_delta_pp_randomized_minus_fixed": -29.114999999999995,
+          "accuracy_delta_95pct_ci_pp": [
+            -29.6325,
+            -28.585
+          ],
+          "exact_match_delta_pp": -5.4,
+          "exact_match_delta_95pct_ci_pp": [
+            -5.84,
+            -4.95
+          ]
+        },
+        "randomized_0_31": {
+          "accuracy_delta_pp_randomized_minus_fixed": -29.615,
+          "accuracy_delta_95pct_ci_pp": [
+            -30.100125,
+            -29.1125
+          ],
+          "exact_match_delta_pp": -5.4,
+          "exact_match_delta_95pct_ci_pp": [
+            -5.84,
+            -4.95
+          ]
+        },
+        "randomized_before_first_query": {
+          "accuracy_delta_pp_randomized_minus_fixed": -29.669999999999995,
+          "accuracy_delta_95pct_ci_pp": [
+            -30.154999999999998,
+            -29.17
+          ],
+          "exact_match_delta_pp": -5.4,
+          "exact_match_delta_95pct_ci_pp": [
+            -5.84,
+            -4.95
+          ]
+        }
+      }
+    },
+    {
+      "step": 5000,
+      "active_stage": "randomized_0_15",
+      "checkpoint": "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step5000.safetensors",
+      "evaluations": [
+        {
+          "placement_mode": "fixed_kv_late_queries",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 98.9275,
+          "candidate_ce": 0.047298296070098875,
+          "full_vocab_ce": 0.09255895975828171,
+          "query0_accuracy_pct": 98.9,
+          "query0_candidate_ce": 0.04296099417209625,
+          "sequence_exact_match_pct": 95.86,
+          "l0_value_to_paired_key_attention_mean": 0.4930187631774694,
+          "l1_query_to_paired_value_attention_mean": 0.9294084872638446,
+          "distribution": "fixed_0_7"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 16,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 98.86,
+          "candidate_ce": 0.050800298607349394,
+          "full_vocab_ce": 0.09058665711283684,
+          "query0_accuracy_pct": 98.79,
+          "query0_candidate_ce": 0.05427030394077301,
+          "sequence_exact_match_pct": 95.57,
+          "l0_value_to_paired_key_attention_mean": 0.49035195858702063,
+          "l1_query_to_paired_value_attention_mean": 0.9381222162827917,
+          "distribution": "randomized_0_15"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 32,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 62.9375,
+          "candidate_ce": 3.314612052940251,
+          "full_vocab_ce": 6.946768083101511,
+          "query0_accuracy_pct": 62.57,
+          "query0_candidate_ce": 3.336441905847378,
+          "sequence_exact_match_pct": 10.17,
+          "l0_value_to_paired_key_attention_mean": 0.293401288213167,
+          "l1_query_to_paired_value_attention_mean": 0.5201396898931938,
+          "distribution": "randomized_0_31"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 57.4875,
+          "candidate_ce": 3.598712507758569,
+          "full_vocab_ce": 8.083142534339428,
+          "query0_accuracy_pct": 57.31,
+          "query0_candidate_ce": 3.632057402369566,
+          "sequence_exact_match_pct": 7.21,
+          "l0_value_to_paired_key_attention_mean": 0.25981555844865045,
+          "l1_query_to_paired_value_attention_mean": 0.4520765376782242,
+          "distribution": "randomized_before_first_query"
+        },
+        {
+          "placement_mode": "variable",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 52.1925,
+          "candidate_ce": 3.812798321778886,
+          "full_vocab_ce": 9.20008218152523,
+          "query0_accuracy_pct": 58.11,
+          "query0_candidate_ce": 3.337841200085357,
+          "sequence_exact_match_pct": 4.36,
+          "l0_value_to_paired_key_attention_mean": 0.22262937183779294,
+          "l1_query_to_paired_value_attention_mean": 0.3832984296708338,
+          "distribution": "staggered_variable"
+        }
+      ],
+      "paired_vs_fixed": {
+        "randomized_0_15": {
+          "accuracy_delta_pp_randomized_minus_fixed": -0.06749999999999812,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.145,
+            0.0075
+          ],
+          "exact_match_delta_pp": -0.29000000000000137,
+          "exact_match_delta_95pct_ci_pp": [
+            -0.59,
+            0.0
+          ]
+        },
+        "randomized_0_31": {
+          "accuracy_delta_pp_randomized_minus_fixed": -35.99,
+          "accuracy_delta_95pct_ci_pp": [
+            -36.4,
+            -35.5874375
+          ],
+          "exact_match_delta_pp": -85.69,
+          "exact_match_delta_95pct_ci_pp": [
+            -86.38,
+            -85.00999999999999
+          ]
+        },
+        "randomized_before_first_query": {
+          "accuracy_delta_pp_randomized_minus_fixed": -41.44,
+          "accuracy_delta_95pct_ci_pp": [
+            -41.8875,
+            -41.0125
+          ],
+          "exact_match_delta_pp": -88.65,
+          "exact_match_delta_95pct_ci_pp": [
+            -89.28,
+            -88.01
+          ]
+        }
+      }
+    },
+    {
+      "step": 8000,
+      "active_stage": "randomized_0_31",
+      "checkpoint": "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step8000.safetensors",
+      "evaluations": [
+        {
+          "placement_mode": "fixed_kv_late_queries",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.8225,
+          "candidate_ce": 0.0051216442584991455,
+          "full_vocab_ce": 0.024315280938148498,
+          "query0_accuracy_pct": 99.88,
+          "query0_candidate_ce": 0.003934898090362549,
+          "sequence_exact_match_pct": 99.29,
+          "l0_value_to_paired_key_attention_mean": 0.49937946124002336,
+          "l1_query_to_paired_value_attention_mean": 0.9323290205594152,
+          "distribution": "fixed_0_7"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 16,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.7925,
+          "candidate_ce": 0.005632896184921265,
+          "full_vocab_ce": 0.02204974069595337,
+          "query0_accuracy_pct": 99.83,
+          "query0_candidate_ce": 0.0032878565788269044,
+          "sequence_exact_match_pct": 99.18,
+          "l0_value_to_paired_key_attention_mean": 0.49860323802381756,
+          "l1_query_to_paired_value_attention_mean": 0.9385109670490026,
+          "distribution": "randomized_0_15"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 32,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.82,
+          "candidate_ce": 0.005211589968204498,
+          "full_vocab_ce": 0.020731365501880646,
+          "query0_accuracy_pct": 99.85,
+          "query0_candidate_ce": 0.004233154296875,
+          "sequence_exact_match_pct": 99.28,
+          "l0_value_to_paired_key_attention_mean": 0.4978714150309563,
+          "l1_query_to_paired_value_attention_mean": 0.94235134604536,
+          "distribution": "randomized_0_31"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.43,
+          "candidate_ce": 0.032397541969269514,
+          "full_vocab_ce": 0.12656929128170014,
+          "query0_accuracy_pct": 99.44,
+          "query0_candidate_ce": 0.034010511341691016,
+          "sequence_exact_match_pct": 97.73,
+          "l0_value_to_paired_key_attention_mean": 0.4715047959476709,
+          "l1_query_to_paired_value_attention_mean": 0.9328207311714883,
+          "distribution": "randomized_before_first_query"
+        },
+        {
+          "placement_mode": "variable",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 98.93,
+          "candidate_ce": 0.07387566935271024,
+          "full_vocab_ce": 0.252328857088089,
+          "query0_accuracy_pct": 99.56,
+          "query0_candidate_ce": 0.026336180555820467,
+          "sequence_exact_match_pct": 95.76,
+          "l0_value_to_paired_key_attention_mean": 0.43632596515491606,
+          "l1_query_to_paired_value_attention_mean": 0.9209204217883991,
+          "distribution": "staggered_variable"
+        }
+      ],
+      "paired_vs_fixed": {
+        "randomized_0_15": {
+          "accuracy_delta_pp_randomized_minus_fixed": -0.030000000000007798,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.057499999999999996,
+            -0.005
+          ],
+          "exact_match_delta_pp": -0.10999999999999899,
+          "exact_match_delta_95pct_ci_pp": [
+            -0.21,
+            -0.02
+          ]
+        },
+        "randomized_0_31": {
+          "accuracy_delta_pp_randomized_minus_fixed": -0.0025000000000052758,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.0325,
+            0.0275
+          ],
+          "exact_match_delta_pp": -0.009999999999998899,
+          "exact_match_delta_95pct_ci_pp": [
+            -0.12,
+            0.1
+          ]
+        },
+        "randomized_before_first_query": {
+          "accuracy_delta_pp_randomized_minus_fixed": -0.39250000000000673,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.4575625,
+            -0.3275
+          ],
+          "exact_match_delta_pp": -1.5600000000000058,
+          "exact_match_delta_95pct_ci_pp": [
+            -1.82,
+            -1.31
+          ]
+        }
+      }
+    },
+    {
+      "step": 10000,
+      "active_stage": "staggered_variable",
+      "checkpoint": "from_scratch_130m/metrics/zoology_mqar_staggered_final_curriculum_plain_rope_seed42_2026-12-10/checkpoints/step10000.safetensors",
+      "evaluations": [
+        {
+          "placement_mode": "fixed_kv_late_queries",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.9375,
+          "candidate_ce": 0.001381248164176941,
+          "full_vocab_ce": 0.018965300166606903,
+          "query0_accuracy_pct": 99.95,
+          "query0_candidate_ce": 0.0011099984645843507,
+          "sequence_exact_match_pct": 99.75,
+          "l0_value_to_paired_key_attention_mean": 0.500317393578589,
+          "l1_query_to_paired_value_attention_mean": 0.9196939332384616,
+          "distribution": "fixed_0_7"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 16,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.9475,
+          "candidate_ce": 0.0014405158936977387,
+          "full_vocab_ce": 0.017645306491851805,
+          "query0_accuracy_pct": 99.98,
+          "query0_candidate_ce": 0.000678544545173645,
+          "sequence_exact_match_pct": 99.79,
+          "l0_value_to_paired_key_attention_mean": 0.4988218473866582,
+          "l1_query_to_paired_value_attention_mean": 0.9241607750494033,
+          "distribution": "randomized_0_15"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": 32,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.9525,
+          "candidate_ce": 0.0014136738181114196,
+          "full_vocab_ce": 0.015503008604049682,
+          "query0_accuracy_pct": 99.98,
+          "query0_candidate_ce": 0.00091593017578125,
+          "sequence_exact_match_pct": 99.82,
+          "l0_value_to_paired_key_attention_mean": 0.4981765495173633,
+          "l1_query_to_paired_value_attention_mean": 0.9270698892993853,
+          "distribution": "randomized_0_31"
+        },
+        {
+          "placement_mode": "prequery_randomized",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.94,
+          "candidate_ce": 0.0015533108115196228,
+          "full_vocab_ce": 0.015960512542724608,
+          "query0_accuracy_pct": 99.96,
+          "query0_candidate_ce": 0.0010745725631713867,
+          "sequence_exact_match_pct": 99.78,
+          "l0_value_to_paired_key_attention_mean": 0.4830946571834385,
+          "l1_query_to_paired_value_attention_mean": 0.9272851531663909,
+          "distribution": "randomized_before_first_query"
+        },
+        {
+          "placement_mode": "variable",
+          "kv_position_span": null,
+          "examples": 10000,
+          "targets": 40000,
+          "candidate_accuracy_pct": 99.9425,
+          "candidate_ce": 0.001700809282064438,
+          "full_vocab_ce": 0.01616716775894165,
+          "query0_accuracy_pct": 99.97,
+          "query0_candidate_ce": 0.0008069327354431153,
+          "sequence_exact_match_pct": 99.77,
+          "l0_value_to_paired_key_attention_mean": 0.4570062540270388,
+          "l1_query_to_paired_value_attention_mean": 0.928059397059679,
+          "distribution": "staggered_variable"
+        }
+      ],
+      "paired_vs_fixed": {
+        "randomized_0_15": {
+          "accuracy_delta_pp_randomized_minus_fixed": 0.009999999999998899,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.005,
+            0.025
+          ],
+          "exact_match_delta_pp": 0.039999999999995595,
+          "exact_match_delta_95pct_ci_pp": [
+            -0.02,
+            0.1
+          ]
+        },
+        "randomized_0_31": {
+          "accuracy_delta_pp_randomized_minus_fixed": 0.014999999999998348,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.005,
+            0.034999999999999996
+          ],
+          "exact_match_delta_pp": 0.06999999999999229,
+          "exact_match_delta_95pct_ci_pp": [
+            -0.01,
+            0.15
+          ]
+        },
+        "randomized_before_first_query": {
+          "accuracy_delta_pp_randomized_minus_fixed": 0.0024999999999941735,
+          "accuracy_delta_95pct_ci_pp": [
+            -0.02,
+            0.0225
+          ],
+          "exact_match_delta_pp": 0.029999999999996696,
+          "exact_match_delta_95pct_ci_pp": [
+            -0.05,
+            0.11
+          ]
+        }
+      }
+    }
+  ]
+}

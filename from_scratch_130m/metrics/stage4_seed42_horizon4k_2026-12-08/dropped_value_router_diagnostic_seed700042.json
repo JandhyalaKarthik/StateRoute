@@ -1,0 +1,67 @@
+{
+  "checkpoint": "from_scratch_130m/metrics/stage4_seed42_horizon4k_2026-12-08/stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_horizon4k_teacheruncapped.step4000.safetensors",
+  "protocol": {
+    "examples": 10000,
+    "queries_per_sequence": 16,
+    "holdout_seed": 700042,
+    "seq_len": 1024,
+    "w_nursery": 64,
+    "k_max": 64,
+    "span": 1,
+    "zone3_anchor_budget": 32
+  },
+  "all_queries": {
+    "queries": 160000,
+    "dropped_values": 15030,
+    "correct_dropped": 819
+  },
+  "dropped_layer1_target_value_queries": {
+    "queries": 15030,
+    "correct": 819,
+    "threshold_fail": 4057,
+    "budget_displaced": 10973,
+    "target_anchor_selected": 0,
+    "predecessor_anchor_selected": 0,
+    "target_score_gt_tau": 10535,
+    "predecessor_score_gt_tau": 1617,
+    "selected_zone3_slots": 954756,
+    "zone3_token_type_counts": {
+      "context_key": 192335,
+      "context_value": 203866,
+      "query_key": 4598,
+      "filler": 553957
+    },
+    "zone3_query_rows": 15030,
+    "zone3_l1_target_key_retained": 12834,
+    "rates_pct": {
+      "correct": 5.449101796407185,
+      "threshold_fail": 26.99268130405855,
+      "budget_displaced": 73.00731869594145,
+      "target_anchor_selected": 0.0,
+      "predecessor_anchor_selected": 0.0,
+      "target_score_gt_tau": 70.09314703925483,
+      "predecessor_score_gt_tau": 10.758483033932135,
+      "zone3_l1_target_key_retained": 85.38922155688623
+    },
+    "mean_zone3_slots_per_dropped_target": 63.52335329341317,
+    "zone3_token_type_fraction_pct": {
+      "context_key": 20.144937554726024,
+      "context_value": 21.352680684907977,
+      "query_key": 0.4815890133185861,
+      "filler": 58.020792747047416
+    },
+    "router_score_quantiles": {
+      "target_value": {
+        "0.5": 0.8011904060840607,
+        "0.9": 1.3359831333160401,
+        "0.99": 1.4686985862255095
+      },
+      "predecessor_key": {
+        "0.5": 0.19969277828931808,
+        "0.9": 0.4960379123687744,
+        "0.99": 0.79140823662281
+      },
+      "tau": 0.4844003915786743
+    }
+  }
+}

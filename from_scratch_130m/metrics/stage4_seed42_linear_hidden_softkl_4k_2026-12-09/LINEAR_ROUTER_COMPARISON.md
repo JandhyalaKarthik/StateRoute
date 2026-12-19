@@ -33,5 +33,5 @@ The first long attempt stopped after update 1 because the step-1 Soft-KL gradien
 - [`paired_full_10k_eval_seed700042.json`](paired_full_10k_eval_seed700042.json): both full-holdout arms and paired bootstrap intervals.
 - [`stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.csv`](stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.csv): training and validation curve.
 - [`stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.json`](stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.json): run configuration and checkpoint provenance.
-- [`stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.safetensors`](stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.safetensors): final student checkpoint.
+- [`stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.safetensors`](stage4_ssm_innovation_seed42_L1024_w64_k64_span1_dtcap5.0_linear_hidden_softkl_only.safetensors) (artifact not distributed): final student checkpoint.
 - [`FOLLOWUP_AUDIT.md`](../stage4_seed42_horizon4k_2026-12-08/FOLLOWUP_AUDIT.md): exact retention audit and forced-retention intervention.

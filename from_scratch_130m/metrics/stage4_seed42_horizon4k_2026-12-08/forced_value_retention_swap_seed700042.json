@@ -1,0 +1,63 @@
+{
+  "benchmark": "Zoology MQAR / multiquery_ar",
+  "intervention": "For each dropped Layer-1 target value, force it into that query's attention set; if Zone 3 is full, evict the lowest-score filler slot, falling back to the lowest-score non-target slot.",
+  "budget": {
+    "w_sink": 0,
+    "w_nursery": 64,
+    "k_max": 64,
+    "span": 1,
+    "slots": 128
+  },
+  "protocol": {
+    "examples": 10000,
+    "queries": 160000,
+    "sequence_length": 1024,
+    "holdout_seed": 700042,
+    "batch_size": 16,
+    "student_dt_cap": 5.0,
+    "bootstrap_replicates": 10000,
+    "bootstrap_unit": "sequence"
+  },
+  "baseline": {
+    "candidate_accuracy_pct": 87.229375,
+    "candidate_ce": 0.5037449358728185,
+    "sequence_exact_match_pct": 9.99
+  },
+  "forced_retention": {
+    "candidate_accuracy_pct": 95.998125,
+    "candidate_ce": 0.09686649315162554,
+    "sequence_exact_match_pct": 54.559999999999995
+  },
+  "paired_delta": {
+    "candidate_accuracy_pp": 8.768749999999997,
+    "candidate_ce_nats": -0.406878442721193,
+    "sequence_exact_match_pp": 44.56999999999999,
+    "sequence_bootstrap_95pct_ci": {
+      "candidate_accuracy_pp": [
+        8.638750000000005,
+        8.897499999999992
+      ],
+      "exact_match_pp": [
+        43.620000000000005,
+        45.54
+      ],
+      "candidate_ce_nats": [
+        -0.41522474036247864,
+        -0.3985129706360248
+      ]
+    }
+  },
+  "intervention_diagnostics": {
+    "forced_target_values": 15030,
+    "slot_replacements": 14304,
+    "evicted_slot_roles": {
+      "context_key": 0,
+      "context_value": 0,
+      "query_key": 0,
+      "filler": 14304
+    },
+    "max_zone3_slots_after_swap": 64,
+    "forced_subset_baseline_correct": 819,
+    "forced_subset_intervention_correct": 14849
+  }
+}

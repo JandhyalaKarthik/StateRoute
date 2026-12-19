@@ -26,6 +26,10 @@ __pycache__/
 # Per-run outputs. The evidence report's selected, linked artifacts are
 # force-added so the report remains reproducible without committing all runs.
 from_scratch_130m/metrics/*
+!from_scratch_130m/metrics/**/
+!from_scratch_130m/metrics/**/*.md
+!from_scratch_130m/metrics/**/*.json
+!from_scratch_130m/metrics/**/*.csv
 
 # Common temporary outputs
 *.tmp
