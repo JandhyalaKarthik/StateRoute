@@ -1,0 +1,61 @@
+{
+  "checkpoint": "/private/tmp/toporoute_mlx_isolation/mqar_isolation_zone3.safetensors",
+  "validation_sequences": 256,
+  "validation_targets": 1024,
+  "beta": 0.95,
+  "posterior_score_ceiling": 4.358898943540673,
+  "layers": [
+    {
+      "layer": 0,
+      "threshold": 0.890713632106781,
+      "posterior_max_score": 4.355654239654541,
+      "predictive_max_score": 53.571319580078125,
+      "posterior": {
+        "target_key_mean_score": 0.30890417098999023,
+        "target_key_p90_score": 0.33426564931869507,
+        "target_key_above_threshold_pct": 4.1015625,
+        "target_value_mean_score": 0.37839406728744507,
+        "target_value_p90_score": 0.4819827079772949,
+        "target_value_above_threshold_pct": 5.56640625,
+        "query_target_key_retention_pct": 4.1015625,
+        "query_target_value_retention_pct": 5.56640625
+      },
+      "predictive_same_threshold": {
+        "target_key_mean_score": 0.6960741281509399,
+        "target_key_p90_score": 0.34700843691825867,
+        "target_key_above_threshold_pct": 4.1015625,
+        "target_value_mean_score": 1.1072018146514893,
+        "target_value_p90_score": 0.5053350925445557,
+        "target_value_above_threshold_pct": 5.6640625,
+        "query_target_key_retention_pct": 4.1015625,
+        "query_target_value_retention_pct": 5.6640625
+      }
+    },
+    {
+      "layer": 1,
+      "threshold": 0.7476567029953003,
+      "posterior_max_score": 4.352169036865234,
+      "predictive_max_score": 78.45990753173828,
+      "posterior": {
+        "target_key_mean_score": 0.16691333055496216,
+        "target_key_p90_score": 0.23150916397571564,
+        "target_key_above_threshold_pct": 1.3671875,
+        "target_value_mean_score": 0.14158254861831665,
+        "target_value_p90_score": 0.20074115693569183,
+        "target_value_above_threshold_pct": 0.0,
+        "query_target_key_retention_pct": 1.3671875,
+        "query_target_value_retention_pct": 0.0
+      },
+      "predictive_same_threshold": {
+        "target_key_mean_score": 0.172792449593544,
+        "target_key_p90_score": 0.23786136507987976,
+        "target_key_above_threshold_pct": 1.5625,
+        "target_value_mean_score": 0.14536923170089722,
+        "target_value_p90_score": 0.20617622137069702,
+        "target_value_above_threshold_pct": 0.0,
+        "query_target_key_retention_pct": 1.5625,
+        "query_target_value_retention_pct": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "device": "mps",
+  "sequence_length": 500,
+  "quiescent_ebb_ratio": 0.826,
+  "peak_rate_pps": 9619.6826171875,
+  "mean_rate_pps": 321.07757568359375,
+  "vmr": 2701.3142890188315,
+  "excess_kurtosis": 31.7017363041021,
+  "bursts_detected": 17,
+  "robust_noise_sigma": 2.5833969116210938,
+  "ebb_suppression_pct": 71.39999866485596,
+  "active_attention_density_pct": 28.600001335144043,
+  "theoretical_compression_ratio": 3.4965033332749793,
+  "streaming_stats": {
+    "steps_streamed": 50,
+    "burst_tokens_tenured": 24,
+    "ebb_tokens_suppressed": 26,
+    "allocated_kv_slots": 60
+  },
+  "netburst_sample_events": [
+    {
+      "timestamp": 13.0,
+      "ibg": 13.0,
+      "bi": 9619.6826171875
+    },
+    {
+      "timestamp": 24.0,
+      "ibg": 3.0,
+      "bi": 2597.413330078125
+    },
+    {
+      "timestamp": 36.0,
+      "ibg": 4.0,
+      "bi": 3420.296630859375
+    },
+    {
+      "timestamp": 86.0,
+      "ibg": 42.0,
+      "bi": 2098.11083984375
+    },
+    {
+      "timestamp": 98.0,
+      "ibg": 4.0,
+      "bi": 4063.19091796875
+    }
+  ]
+}

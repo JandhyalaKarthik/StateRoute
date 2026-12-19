@@ -1,0 +1,64 @@
+# Python environments, caches, and local editor files
+.agents/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+*.py[cod]
+
+# Local model weights and checkpoints
+**/checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Downloaded or generated datasets and predictions. Keep Python source packages
+# such as `from_scratch_130m/src/data/` tracked.
+*.bin
+*.uint16
+*.jsonl
+*.npy
+
+# Per-run outputs. The evidence report's selected, linked artifacts are
+# force-added so the report remains reproducible without committing all runs.
+from_scratch_130m/metrics/*
+
+# Common temporary outputs
+*.tmp
+*.swp
+.coverage
+htmlcov/
+
+# Local tooling and generated reports
+.idea/
+.vscode/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+*.log
+*.prof
+*.trace
+junit*.xml
+.DS_Store
+
+# Local training data and model downloads
+**/datasets/
+**/model_cache/
+**/wandb/
+**/runs/
+*.npz
+*.h5
+*.hdf5
+*.onnx
+*.gguf
+
+
+# Keep renamed, previously tracked evidence available for release
+!from_scratch_130m/metrics/zoology_mqar_l512_curriculum_stateroute_seed42_qk_rmsnorm_staggered8k_2026-12-10/
+!from_scratch_130m/metrics/zoology_mqar_l512_curriculum_stateroute_seed42_qk_rmsnorm_staggered8k_2026-12-10/final_holdout_seed700142.json
+!from_scratch_130m/metrics/zoology_mqar_l512_curriculum_stateroute_seed42_qk_rmsnorm_staggered8k_2026-12-10/summary.json

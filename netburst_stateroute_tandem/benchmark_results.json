@@ -1,0 +1,136 @@
+{
+  "device": "mps",
+  "dtype": "torch.float32",
+  "config": {
+    "d_model": 128,
+    "d_state": 32,
+    "num_heads": 4,
+    "d_head": 32,
+    "num_layers": 2,
+    "w_sink": 4,
+    "w_nursery": 32,
+    "k_max": 256,
+    "max_active_kv_slots": 292
+  },
+  "streaming_step_benchmarks": [
+    {
+      "batch_size": 1,
+      "mean_latency_ms": 7.740995800122619,
+      "p50_latency_ms": 8.150833484251052,
+      "p90_latency_ms": 9.927200304809958,
+      "p99_latency_ms": 15.310996664338743,
+      "throughput_events_per_sec": 129.1823462795523,
+      "total_allocated_kv_slots": 92,
+      "tenured_bursts": 56,
+      "suppressed_ebbs": 4
+    },
+    {
+      "batch_size": 8,
+      "mean_latency_ms": 9.51319502084516,
+      "p50_latency_ms": 9.159395995084196,
+      "p90_latency_ms": 12.96173778246157,
+      "p99_latency_ms": 15.088267006212842,
+      "throughput_events_per_sec": 840.937243740986,
+      "total_allocated_kv_slots": 92,
+      "tenured_bursts": 56,
+      "suppressed_ebbs": 4
+    },
+    {
+      "batch_size": 32,
+      "mean_latency_ms": 9.55198175390251,
+      "p50_latency_ms": 9.700791502837092,
+      "p90_latency_ms": 12.919516710098833,
+      "p99_latency_ms": 16.022528245812275,
+      "throughput_events_per_sec": 3350.090151389395,
+      "total_allocated_kv_slots": 92,
+      "tenured_bursts": 56,
+      "suppressed_ebbs": 4
+    },
+    {
+      "batch_size": 128,
+      "mean_latency_ms": 9.337848329450935,
+      "p50_latency_ms": 9.56952100386843,
+      "p90_latency_ms": 13.151670614024624,
+      "p99_latency_ms": 14.823764845496042,
+      "throughput_events_per_sec": 13707.654642054611,
+      "total_allocated_kv_slots": 92,
+      "tenured_bursts": 56,
+      "suppressed_ebbs": 4
+    }
+  ],
+  "parallel_forward_benchmarks": [
+    {
+      "batch_size": 1,
+      "seq_len": 256,
+      "total_tokens": 256,
+      "mean_time_ms": 48.18085840670392,
+      "throughput_tokens_per_sec": 5313.3133876332095
+    },
+    {
+      "batch_size": 1,
+      "seq_len": 1024,
+      "total_tokens": 1024,
+      "mean_time_ms": 170.05535000935197,
+      "throughput_tokens_per_sec": 6021.568859454798
+    },
+    {
+      "batch_size": 1,
+      "seq_len": 4096,
+      "total_tokens": 4096,
+      "mean_time_ms": 663.2176417973824,
+      "throughput_tokens_per_sec": 6175.951515552954
+    },
+    {
+      "batch_size": 8,
+      "seq_len": 256,
+      "total_tokens": 2048,
+      "mean_time_ms": 55.12891679536551,
+      "throughput_tokens_per_sec": 37149.287870139466
+    },
+    {
+      "batch_size": 8,
+      "seq_len": 1024,
+      "total_tokens": 8192,
+      "mean_time_ms": 199.55969179281965,
+      "throughput_tokens_per_sec": 41050.37408308303
+    },
+    {
+      "batch_size": 8,
+      "seq_len": 4096,
+      "total_tokens": 32768,
+      "mean_time_ms": 979.8616832005791,
+      "throughput_tokens_per_sec": 33441.45460711146
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 256,
+      "total_tokens": 8192,
+      "mean_time_ms": 67.84109199652448,
+      "throughput_tokens_per_sec": 120752.77326638077
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 1024,
+      "total_tokens": 32768,
+      "mean_time_ms": 307.7403084025718,
+      "throughput_tokens_per_sec": 106479.38896952815
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 4096,
+      "total_tokens": 131072,
+      "mean_time_ms": 1689.8113833973184,
+      "throughput_tokens_per_sec": 77566.05339968974
+    }
+  ],
+  "eventizer_benchmarks": {
+    "batch_size": 32,
+    "seq_len": 4096,
+    "total_packets": 131072,
+    "gpu_kernel_ms": 8.849508338607848,
+    "gpu_throughput_mpps": 14.811218316860694,
+    "exact_elder_rule_ms": 169.69053111970425,
+    "exact_elder_rule_mpps": 0.7724178782111201
+  },
+  "peak_rss_mb": 441.234375
+}

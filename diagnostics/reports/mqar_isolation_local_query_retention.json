@@ -1,0 +1,17 @@
+{
+  "arm": "local",
+  "checkpoint": "/private/tmp/toporoute_mlx_isolation/mqar_isolation_local.safetensors",
+  "validation_sequences": 256,
+  "validation_targets": 1024,
+  "retention_layer": "final_layer",
+  "query_retention_positions": "each supervised query position",
+  "final_position_zone3_count": "final sequence position",
+  "candidate_chance_pct": 6.25,
+  "candidate_ce": 2.77304210443981,
+  "candidate_accuracy_pct": 6.15234375,
+  "candidate_exact_match_pct": 0.0,
+  "mean_zone3_tokens_at_final_position": 0.0,
+  "query_target_key_retention_pct": 0.0,
+  "query_target_value_retention_pct": 0.0,
+  "final_pair_value_retention_pct": 0.0
+}
